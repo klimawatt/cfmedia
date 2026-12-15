@@ -116,7 +116,21 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
     <section class="process-section" aria-labelledby="process-heading">
       <div class="container process-inner">
         <div class="process-heading"><p class="eyebrow">Zo werken we</p><h2 id="process-heading">{c.processTitle}</h2><p>{c.processIntro}</p></div>
-        <ol class="process-grid"><li><span class="step-number">01</span><div><h3>Luisteren</h3><p>We brengen je vraag en doelen scherp in beeld.</p></div></li><li><span class="step-number">02</span><div><h3>Richting kiezen</h3><p>We onderzoeken de situatie en maken keuzes concreet.</p></div></li><li><span class="step-number">03</span><div><h3>Verbeteren</h3><p>We voeren uit, delen wat verandert en bepalen wat volgt.</p></div></li></ol>
+        <ol class="process-grid"><li><span class="step-number">01</span><div><h3>Vrijblijvende kennismaking</h3><p>Een digitaal gesprek. We leren elkaar kennen en ik kijk mee naar je huidige situatie.</p></div></li><li><span class="step-number">02</span><div><h3>Doelen bepalen</h3><p>Bedrijfsdoelen, commerciële doelen en marketingdoelen vormen samen het fundament.</p></div></li><li><span class="step-number">03</span><div><h3>Strategie & Planning</h3><p>Ik vertaal je doelen naar een heldere strategie en werkplan voor SEO en/of GEO.</p></div></li><li><span class="step-number">04</span><div><h3>Implementatie</h3><p>Akkoord op het plan? Dan bouwen we het daadwerkelijk: tracking, content en optimalisaties.</p></div></li><li><span class="step-number">05</span><div><h3>Livegang</h3><p>We bepalen samen het moment waarop de nieuwe strategie en inhoud live gaan.</p></div></li><li><span class="step-number">06</span><div><h3>Monitoring</h3><p>Metreken, analyseren en mij op de hoogte houden van resultaten en veranderingen.</p></div></li><li><span class="step-number">07</span><div><h3>Optimalisatie & Groei</h3><p>Live is pas het begin. Ik test, stuur bij en schaal op wat werkt.</p></div></li></ol>
+      </div>
+    </section>
+
+    <section class="why-me-section" aria-labelledby="why-me-heading">
+      <div class="container why-me-inner">
+        <div class="why-me-heading"><p class="eyebrow">Waarom mij</p><h2 id="why-me-heading">Waarom bedrijven voor mij kiezen.</h2></div>
+        <div class="why-me-grid">
+          <article class="why-me-card"><h3>Resultaat-georiënteerd</h3><p>Ik denk mee als jij: met jouw omzet, marge en doelen als uitgangspunt.</p></article>
+          <article class="why-me-card"><h3>Transparant over getallen</h3><p>Open over cijfers en keuzes. Geen vage rapportages, wel duidelijke data.</p></article>
+          <article class="why-me-card"><h3>Proactief</h3><p>Je hoort het van mij voordat je erom vraagt: kansen en risico's.</p></article>
+          <article class="why-me-card"><h3>Vakkennis in SEO & GEO</h3><p>Gespecialiseerd in zoekmachinemarketing met aandacht voor organische én AI-vindbaarheid.</p></article>
+          <article class="why-me-card"><h3>Senior kwaliteit, betaalbaar</h3><p>Geen bureau-overhead. Direct mijn expertise zonder tussenpersonen.</p></article>
+          <article class="why-me-card"><h3>Makkelijk bereikbaar</h3><p>Je kunt mij rechtstreeks bellen of mailen. Geen lange mailketens.</p></article>
+        </div>
       </div>
     </section>
 
@@ -228,6 +242,13 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
   .step-number { color: var(--green); font-size: 0.8rem; font-weight: 700; }
   .process-grid h3 { margin: 0; font-size: 1.15rem; }
   .process-grid p { margin: 0.35rem 0 0; color: var(--muted); line-height: 1.55; }
+  .why-me-section { padding-block: 5rem; background: var(--surface-soft); }
+  .why-me-inner { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 3rem; }
+  .why-me-heading h2 { font-size: 2.4rem; }
+  .why-me-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .why-me-card { padding: 1.4rem; background: var(--surface); border: 1px solid var(--line); }
+  .why-me-card h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+  .why-me-card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
   .founder-section { padding-block: 4.5rem; background: var(--night); color: var(--night-ink); }
   .founder-grid { display: grid; grid-template-columns: minmax(12rem, 0.42fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 5rem); }
   .founder-portrait { width: min(100%, 17rem); margin: 0; }
@@ -269,16 +290,17 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
     .services { grid-template-columns: 1fr; gap: 2rem; }
     .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .service-block { min-height: 18rem; }
+    .process-inner, .why-me-inner { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
     .hero { padding-top: 1.5rem; }
-    .hero-grid, .case-layout, .partners, .process-inner, .signal-grid, .founder-grid { grid-template-columns: 1fr; }
+    .hero-grid, .case-layout, .partners, .process-inner, .why-me-inner, .signal-grid, .founder-grid { grid-template-columns: 1fr; }
     .hero-copy { padding-block: 2rem 0.5rem; }
     h1 { max-width: 12ch; font-size: 3.4rem; }
     .hero-index { margin-top: 2rem; }
     .meeting-card { max-width: 38rem; margin: 0 0.75rem 1rem 0; }
     .hero-bottom { margin-top: 1.5rem; }
-    .section-heading h2, .case-copy h2, .partners h2, .process-heading h2, .knowledge-inner h2, .final-cta h2 { font-size: 2.25rem; }
+    .section-heading h2, .case-copy h2, .partners h2, .process-heading h2, .why-me-heading h2, .knowledge-inner h2, .final-cta h2 { font-size: 2.25rem; }
     .case-block { min-height: 16rem; }
     .signal-section { padding-block: 3rem; }
     .signal-copy h2 { font-size: 2.25rem; }
@@ -289,12 +311,13 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
     .featured-article :global(img) { aspect-ratio: 1.7; min-height: 0; }
     .meeting-cta-grid { grid-template-columns: 1fr; gap: 2rem; }
     .meeting-cta-copy h2 { font-size: 2.25rem; }
+    .why-me-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
     .hero-grid { width: min(100% - 2rem, 76rem); }
     h1 { font-size: 2.8rem; }
     .hero-bottom { align-items: flex-start; flex-direction: column; }
-    .section-space, .case-section, .partners, .process-section { padding-block: 3.5rem; }
+    .section-space, .case-section, .partners, .process-section, .why-me-section { padding-block: 3.5rem; }
     .service-grid { grid-template-columns: 1fr; }
     .service-block { min-height: 16rem; }
     .case-layout { gap: 1.5rem; }
