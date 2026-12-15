@@ -6,6 +6,8 @@ import { getPageContent, seoProps } from '../lib/cms';
 import { pageDefaults } from '../data/pages';
 import GoogleFollowBanner from '../components/GoogleFollowBanner.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { applyServiceOverrides } from '../data/services';
+import { getOverrideMap } from '../lib/cms';
 import fabianPortrait from '../assets/fabian-clemens.jpg';
 import seoDashboard from '../assets/seo-dashboard.jpg';
 
@@ -13,6 +15,11 @@ const services = [
   { number: '01', name: 'SEO', description: 'Zorg dat je gevonden wordt op de vragen die ertoe doen.', href: '/diensten/seo/', tone: 'blue' },
   { number: '02', name: 'GEO', description: 'Maak je informatie herkenbaar voor AI-zoekmachines.', href: '/diensten/geo/', tone: 'lime' },
 ];
+
+// Get SEO subservices
+const allServices = applyServiceOverrides(await getOverrideMap('service'));
+const seoService = allServices.find(s => s.slug === 'seo');
+const seoSubservices = seoService?.subservices || [];
 const allArticles = await getArticles({ includeDrafts: import.meta.env.DEV });
 const featuredArticle = allArticles.find(({ data }) => !data.draft)
   ?? (import.meta.env.DEV ? allArticles.find(({ id }) => id.endsWith('wat-is-seo')) : undefined);
@@ -117,6 +124,22 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
         {services.map((service) => <a class={`service-block ${service.tone}`} href={service.href}><span class="block-top"><span>{service.number} / DIENST</span><ArrowUpRight size={20} aria-hidden="true" /></span><span class="block-symbol" aria-hidden="true">{service.number === '01' ? <Search size={36} stroke-width={1.5} /> : service.number === '02' ? <Sparkles size={36} stroke-width={1.5} /> : <PanelsTopLeft size={36} stroke-width={1.5} />}</span><h3>{service.name}</h3><p>{service.description}</p><span class="block-link">Meer over {service.name} <ArrowUpRight size={16} aria-hidden="true" /></span></a>)}
       </div>
     </section>
+
+    {seoSubservices.length > 0 && (
+      <section class="container subservices section-space" aria-labelledby="subservices-heading">
+        <div class="section-heading"><p class="eyebrow">SEO-onderdelen</p><h2 id="subservices-heading">Dit houdt SEO in</h2><p>Waar je mee aan de slag kunt om je website beter vindbaar te maken.</p></div>
+        <div class="subservice-grid">
+          {seoSubservices.map((service, index) => (
+            <a class="subservice-card" href={`/diensten/${service.slug}/`}>
+              <span class="subservice-number">0{index + 1} / SEO</span>
+              <h3>{service.name}</h3>
+              <p>{service.summary}</p>
+              <span class="text-link">Bekijk {service.name} <ArrowUpRight size={16} aria-hidden="true" /></span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
 
     <section class="signal-section" aria-labelledby="signal-heading">
       <div class="container signal-grid">
@@ -237,6 +260,14 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
   .service-block h3 { margin: 0.75rem 0 0.4rem; font-size: 1.55rem; }
   .service-block p { margin: 0 0 1.25rem; color: inherit; font-size: 0.9rem; line-height: 1.5; }
   .block-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: auto; font-size: 0.8rem; font-weight: 700; text-underline-offset: 0.15em; }
+  .subservices { padding-block: 6rem; background: var(--surface); }
+  .subservice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem; }
+  .subservice-card { display: flex; min-width: 0; min-height: 16rem; flex-direction: column; justify-content: space-between; padding: 1.3rem; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); text-decoration: none; transition: transform 180ms ease, border-color 180ms ease; }
+  .subservice-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .subservice-number { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 0.8rem; }
+  .subservice-card h3 { margin: 0 0 0.6rem; font-size: 1.3rem; line-height: 1.2; }
+  .subservice-card p { margin: 0 0 1rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; flex-grow: 1; }
+  .subservice-card .text-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ink); font-size: 0.82rem; font-weight: 700; text-underline-offset: 0.15em; }
   .signal-section { padding-block: 4rem; background: var(--surface); }
   .signal-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(17rem, 0.8fr); align-items: center; gap: 3rem; }
   .signal-visual { position: relative; min-width: 0; margin: 0; overflow: hidden; background: var(--green-bright); }
@@ -316,6 +347,7 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
     .services { grid-template-columns: 1fr; gap: 2rem; }
     .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .service-block { min-height: 18rem; }
+    .subservice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .process-inner, .why-me-inner { grid-template-columns: 1fr; }
     .credentials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -332,6 +364,7 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
     .case-block { min-height: 16rem; }
     .signal-section { padding-block: 3rem; }
     .signal-copy h2 { font-size: 2.25rem; }
+    .subservice-grid { grid-template-columns: 1fr; }
     .founder-portrait { width: min(60vw, 14rem); margin-inline: auto; }
     .partners { gap: 1.5rem; }
     .knowledge-inner { align-items: flex-start; flex-direction: column; }
