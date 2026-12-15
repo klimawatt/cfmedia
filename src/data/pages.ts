@@ -2,7 +2,7 @@ export interface TierDefault { name: string; scope: string; includes: string[] }
 
 export const pageDefaults = {
   home: {
-    heroEyebrow: 'Fabian Clemens · SEO & GEO freelancer',
+    heroEyebrow: 'Fabian Clemens · 9+ jaar SEO-ervaring',
     heroTitle: 'Gevonden worden is geen toeval. Het is vakwerk.',
     heroIntro: 'Ik help je om beter gevonden te worden in zoekmachines en AI-zoekervaringen. Met SEO en GEO die daadwerkelijk resulteren.',
     heroLinkLabel: 'Daag me uit',

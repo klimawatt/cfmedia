@@ -84,6 +84,26 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
       <div class="hero-bottom container"><span>Nederland · online en dichtbij</span><span>Van eerste vraag tot helder plan <span aria-hidden="true">↓</span></span></div>
     </section>
 
+    <section class="credentials-section" aria-labelledby="credentials-heading">
+      <div class="container credentials-grid">
+        <div class="credential-card">
+          <span class="credential-number">9+</span>
+          <h3>Jaar SEO-ervaring</h3>
+          <p>Handson optimalisatie van websites, campagnes en strategieën.</p>
+        </div>
+        <div class="credential-card">
+          <span class="credential-number">100+</span>
+          <h3>Websites geanalyseerd</h3>
+          <p>Van kleine websites tot complexe e-commerce platforms.</p>
+        </div>
+        <div class="credential-card">
+          <span class="credential-number">↑</span>
+          <h3>Bewezen resultaten</h3>
+          <p>Meetbare groei in organisch verkeer en zichtbaarheid.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="container services section-space" aria-labelledby="services-heading">
       <div class="section-heading"><p class="eyebrow">Waar we aan werken</p><h2 id="services-heading">{c.servicesTitle}</h2><p>{c.servicesIntro}</p></div>
       <div class="service-grid">
@@ -198,6 +218,12 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
   .meeting-card .button-primary { display: flex; width: 100%; justify-content: space-between; cursor: pointer; }
   .honeypot { position: absolute; left: -9999px; }
   .hero-bottom { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.25rem; padding-block: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.75rem; }
+  .credentials-section { padding-block: 3.5rem; background: var(--surface-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .credentials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .credential-card { padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); text-align: center; }
+  .credential-number { display: block; font-size: 2.8rem; font-weight: 800; color: var(--green); line-height: 1; margin-bottom: 0.5rem; }
+  .credential-card h3 { margin: 0.5rem 0 0.4rem; font-size: 1.1rem; }
+  .credential-card p { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
   .section-space { padding-block: 6rem; }
   .services { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 3rem; }
   .section-heading h2, .case-copy h2, .partners h2, .process-heading h2, .knowledge-inner h2, .final-cta h2 { max-width: 15ch; margin: 0.65rem 0; font-size: 3rem; line-height: 1.05; }
@@ -291,6 +317,7 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
     .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .service-block { min-height: 18rem; }
     .process-inner, .why-me-inner { grid-template-columns: 1fr; }
+    .credentials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
     .hero { padding-top: 1.5rem; }
@@ -300,6 +327,7 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
     .hero-index { margin-top: 2rem; }
     .meeting-card { max-width: 38rem; margin: 0 0.75rem 1rem 0; }
     .hero-bottom { margin-top: 1.5rem; }
+    .credentials-grid { grid-template-columns: 1fr; }
     .section-heading h2, .case-copy h2, .partners h2, .process-heading h2, .why-me-heading h2, .knowledge-inner h2, .final-cta h2 { font-size: 2.25rem; }
     .case-block { min-height: 16rem; }
     .signal-section { padding-block: 3rem; }
