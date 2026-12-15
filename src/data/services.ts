@@ -109,11 +109,11 @@ export interface ServiceHub extends ServicePage {
 }
 
 const hubFaq = (name: string): ServiceFaq[] => [
-  { question: `Wat houdt ${name} in?`, answer: `${name} bestaat uit werkzaamheden die passen bij je website, doelen en beschikbare middelen. We beginnen met de vraag die je wilt oplossen.` },
-  { question: `Voor wie is ${name} geschikt?`, answer: `${name} kan passen als je gericht aan je website wilt werken. In een gesprek bepalen we samen of dit aansluit op je situatie.` },
+  { question: `Wat houdt ${name} in?`, answer: `${name} bestaat uit werkzaamheden die passen bij je website, doelen en beschikbare middelen. Ik begin met de vraag die je wilt oplossen.` },
+  { question: `Voor wie is ${name} geschikt?`, answer: `${name} kan passen als je gericht aan je website wilt werken. In een gesprek bepaal ik samen met jou of dit aansluit op je situatie.` },
   { question: `Wat levert de samenwerking op?`, answer: `Je krijgt inzicht in de uitgevoerde werkzaamheden, gemaakte keuzes en concrete vervolgstappen. Resultaten verschillen per website en markt.` },
-  { question: `Hoe lang duurt een traject?`, answer: `De doorlooptijd hangt af van de omvang van je website en de werkzaamheden. We stemmen de planning vooraf met je af.` },
-  { question: `Hoe starten we?`, answer: `We bespreken je vraag, bekijken de huidige situatie en bepalen samen een passende eerste stap. Je zit nergens aan vast.` },
+  { question: `Hoe lang duurt een traject?`, answer: `De doorlooptijd hangt af van de omvang van je website en de werkzaamheden. Ik stem de planning vooraf met je af.` },
+  { question: `Hoe starten we?`, answer: `Ik bespreek je vraag, bekijk de huidige situatie en bepaal samen met jou een passende eerste stap. Je zit nergens aan vast.` },
 ];
 
 const makeSubservice = (
