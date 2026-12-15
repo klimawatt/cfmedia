@@ -96,15 +96,6 @@ const homeFields: Field[] = [
   t('ctaTitle', 'Afsluitende oproep: titel'), ta('ctaText', 'Afsluitende oproep: tekst'),
 ];
 
-const tarievenFields: Field[] = [
-  t('heroTitle', 'Titel'), ta('heroIntro', 'Inleiding', 4),
-  t('groupName', 'Naam pakketgroep'), ta('groupIntro', 'Uitleg bij de pakketten', 3),
-  { key: 'tiers', label: 'Pakketten', type: 'repeater', itemLabel: 'Pakket', fields: [t('name', 'Naam'), ta('scope', 'Voor wie', 3), lines('includes', 'Wat zit erin')] },
-  t('customEyebrow', 'Maatwerk: klein label'), t('customTitle', 'Maatwerk: titel'), ta('customText', 'Maatwerk: tekst', 3), lines('customPoints', 'Maatwerk: punten'),
-  t('notesTitle', 'Afspraken: titel'), lines('notes', 'Afspraken: punten'),
-  t('ctaTitle', 'Afsluitende oproep: titel'),
-];
-
 const overMijFields: Field[] = [
   t('name', 'Naam'), t('role', 'Functie'), ta('intro', 'Korte introductie', 3),
   t('storyTitle', 'Titel van het verhaal'), { key: 'story', label: 'Mijn verhaal', type: 'richtext', levels: [3, 4], help: 'Je kunt opgemaakte tekst plakken. Kop 1 en 2 zijn niet beschikbaar: de pagina heeft die al.' },
@@ -113,11 +104,10 @@ const overMijFields: Field[] = [
   t('ctaTitle', 'Afsluitende oproep: titel'),
 ];
 
-const pageFields: Record<PageSlug, Field[]> = { home: homeFields, tarieven: tarievenFields, 'over-mij': overMijFields };
+const pageFields: Record<PageSlug, Field[]> = { home: homeFields, 'over-mij': overMijFields };
 
 const pageMeta: Record<PageSlug, { title: string; description: string }> = {
-  home: { title: 'CF Media | SEO, GEO en webdesign', description: 'CF Media helpt je met SEO, GEO en webdesign. Maak je website beter vindbaar en prettiger in gebruik.' },
-  tarieven: { title: 'Tarieven | CF Media', description: 'Bekijk hoe de tarieven van CF Media worden opgebouwd. Bedragen en voorwaarden worden per dienst transparant ingevuld.' },
+  home: { title: 'CF Media | SEO & GEO specialist', description: 'CF Media helpt je met SEO en GEO. Zorg dat je gevonden wordt in zoekmachines en AI-zoekervaringen.' },
   'over-mij': { title: 'Over Fabian Clemens | CF Media', description: 'Maak kennis met Fabian Clemens, eigenaar van CF Media.' },
 };
 

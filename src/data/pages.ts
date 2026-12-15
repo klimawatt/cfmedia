@@ -18,24 +18,6 @@ export const pageDefaults = {
     ctaTitle: 'Plan een kennismakingsgesprek.',
     ctaText: 'Vertel waar je aan werkt. Ik denk mee over een passende eerste stap voor je website.',
   },
-  tarieven: {
-    heroTitle: 'Een pakket dat past bij je website.',
-    heroIntro: 'SEO en GEO bied ik in drie niveaus aan. De juiste omvang hangt af van je website, aanbod en doelen. Bedragen bespreek ik in een voorstel op basis van de afgesproken scope.',
-    groupName: 'SEO + GEO',
-    groupIntro: 'In elk niveau combineer ik organische vindbaarheid met zichtbaarheid in AI-zoekervaringen. De omvang bepaalt hoe diep ik je website, content en bronnen onderzoek.',
-    tiers: [
-      { name: 'Fundament', scope: 'Voor een compacte website en een eerste, afgebakende optimalisatieslag.', includes: ['SEO: techniek, indexeerbaarheid en belangrijkste pagina’s', 'GEO: AI-zichtbaarheid van je belangrijkste diensten', 'Gecombineerde prioriteitenlijst voor de eerste verbeteringen'] },
-      { name: 'Groei', scope: 'Voor websites met meerdere diensten, doelgroepen of contentclusters.', includes: ['SEO: techniek, content en interne links per thema', 'GEO: vragen, bronnen en inhoud per onderwerpcluster', 'Werkplan met prioriteiten per onderdeel'] },
-      { name: 'Schaal', scope: 'Voor grote websites, uitgebreide contentstructuren of meerdere locaties.', includes: ['SEO: brede technische en inhoudelijke analyse', 'GEO: zichtbaarheid en bronstructuur over meerdere onderdelen', 'Gefaseerde roadmap voor SEO- en GEO-verbeteringen'] },
-    ] as TierDefault[],
-    customEyebrow: 'Voor meer wensen',
-    customTitle: 'Jouw situatie vraagt om een eigen aanpak.',
-    customText: 'Als je SEO en GEO wilt combineren met andere diensten of aangepaste werkzaamheden, bepaal ik samen met jou een plan dat past.',
-    customPoints: ['SEO-audit of GEO-audit', 'Contentstrategie en linkbuilding', 'Lokale SEO of AI-optimalisatie'],
-    notesTitle: 'Dit spreken we samen af.',
-    notes: ['De werkzaamheden en grenzen van de opdracht.', 'De prijs en eventuele btw in het voorstel.', 'De planning en wat we van elkaar nodig hebben.', 'Hoe we omgaan met wijzigingen buiten de afgesproken scope.'],
-    ctaTitle: 'Leg je situatie aan mij voor.',
-  },
   'over-mij': {
     name: 'Fabian Clemens',
     role: 'SEO & GEO freelancer in Den Haag',
@@ -55,6 +37,5 @@ export type PageSlug = keyof typeof pageDefaults;
 
 export const pageLabels: Record<PageSlug, { label: string; path: string }> = {
   home: { label: 'Homepage', path: '/' },
-  tarieven: { label: 'Tarieven', path: '/tarieven/' },
   'over-mij': { label: 'Over mij', path: '/over-mij/' },
 };
