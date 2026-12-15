@@ -9,7 +9,7 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Cases', href: '/cases/' 
 const structuredData = breadcrumbSchema(crumbs);
 ---
 
-<SiteLayout title="Cases | CF Media" description="Bekijk hoe CF Media werkt aan SEO, GEO en webdesign. Case-inhoud wordt pas gepubliceerd na controle en toestemming." canonical="https://www.cfmedia.nl/cases/" structuredData={structuredData}>
+<SiteLayout title="Cases | CF Media" description="Bekijk hoe CF Media werkt aan SEO en GEO. Case-inhoud wordt pas gepubliceerd na controle en toestemming." canonical="https://www.cfmedia.nl/cases/" structuredData={structuredData}>
   <Breadcrumbs items={crumbs} />
   <header class="container page-hero">
     <p class="eyebrow">Werk in de praktijk</p>
@@ -24,7 +24,6 @@ const structuredData = breadcrumbSchema(crumbs);
         <option value="all">Alle diensten</option>
         <option value="seo">SEO</option>
         <option value="geo">GEO</option>
-        <option value="webdesign">Webdesign</option>
       </select>
     </div>
     <div id="case-list" class="case-list">

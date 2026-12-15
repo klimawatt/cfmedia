@@ -10,7 +10,6 @@ import { breadcrumbSchema } from '../../utils/structured-data';
 const categories = [
   { slug: 'seo', name: 'SEO' },
   { slug: 'geo', name: 'GEO' },
-  { slug: 'webdesign', name: 'Webdesign' },
 ];
 const categoryNames = Object.fromEntries(categories.map(({ slug, name }) => [slug, name]));
 const articles = (await getArticles({ includeDrafts: import.meta.env.DEV }))
@@ -19,14 +18,14 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Kennisbank', href: '/ken
 const structuredData = breadcrumbSchema(crumbs);
 ---
 
-<SiteLayout title="Kennisbank | CF Media" description="Lees praktische inzichten over SEO, GEO en webdesign. Heldere uitleg voor betere vindbaarheid en websites die prettig werken." canonical="https://www.cfmedia.nl/kennisbank/" structuredData={structuredData}>
+<SiteLayout title="Kennisbank | CF Media" description="Lees praktische inzichten over SEO en GEO. Heldere uitleg voor betere vindbaarheid in zoekmachines en AI-zoekervaringen." canonical="https://www.cfmedia.nl/kennisbank/" structuredData={structuredData}>
   <div class="container breadcrumb-wrap"><Breadcrumbs items={crumbs} /></div>
   <header class="container knowledge-hero">
     <Image src={seoDashboard} alt="Websitegegevens op een analyticsdashboard" width={1440} height={960} format="webp" sizes="(max-width: 760px) 100vw, 76rem" loading="eager" />
     <div class="hero-copy">
       <p class="eyebrow">CF Media / kennisbank</p>
       <h1>Kennis die je website verder brengt.</h1>
-      <p>Praktische inzichten over SEO, GEO en webdesign. Heldere uitleg om je website beter vindbaar, begrijpelijker en prettiger in gebruik te maken.</p>
+      <p>Praktische inzichten over SEO en GEO. Heldere uitleg om je website beter vindbaar en herkenbaar te maken in zoekmachines en AI-zoekervaringen.</p>
     </div>
     <span class="hero-index" aria-hidden="true">INZICHT / ACTIE</span>
   </header>

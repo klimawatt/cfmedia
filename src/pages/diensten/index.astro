@@ -14,22 +14,22 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Diensten', href: '/diens
 const structuredData = breadcrumbSchema(crumbs);
 ---
 
-<SiteLayout title="Diensten | CF Media" description="Bekijk de diensten van CF Media: SEO, GEO en webdesign. Kies de expertise die aansluit bij je website en doelen." canonical="https://www.cfmedia.nl/diensten/" structuredData={structuredData}>
+<SiteLayout title="Diensten | CF Media" description="Bekijk de diensten van CF Media: SEO en GEO. Zorg dat je gevonden wordt in zoekmachines en AI-zoekervaringen." canonical="https://www.cfmedia.nl/diensten/" structuredData={structuredData}>
   <Breadcrumbs items={crumbs} />
   <header class="container page-hero">
-    <div><p class="eyebrow">Strategie / zichtbaarheid / design</p><h1>Digitale groei begint met de juiste vraag.</h1><p>Van beter gevonden worden tot een website die je verhaal helder vertelt. Kies waar je nu aan wilt werken.</p></div>
+    <div><p class="eyebrow">SEO & GEO specialist</p><h1>Zorg dat je gevonden wordt in zoekmachines en AI-zoekervaringen.</h1><p>Van beter ranking in Google tot herkenning in ChatGPT en Perplexity. Kies waar je nu aan wilt werken.</p></div>
     <figure class="hero-image"><Image src={seoDashboard} alt="Laptop met een dashboard met website- en bezoekersgegevens" width={1440} height={960} format="webp" sizes="(max-width: 700px) 100vw, 48vw" loading="lazy" /><figcaption>Inzicht voor een volgende stap <span aria-hidden="true">↗</span></figcaption></figure>
   </header>
   <section class="container service-list" aria-label="Diensten">
     {services.map((service, index) => (
       <a class={`service-card tone-${index}`} href={`/diensten/${service.slug}/`}>
         <span class="service-number">0{index + 1} / CF MEDIA</span>
-        <span class="service-orbit" aria-hidden="true">{index === 0 ? 'SEO' : index === 1 ? 'GEO' : 'WEB'}</span>
+        <span class="service-orbit" aria-hidden="true">{index === 0 ? 'SEO' : 'GEO'}</span>
         <span class="service-card-content"><h2>{service.name}</h2><span class="service-summary">{service.summary}</span><span class="text-link">Bekijk de dienst <ArrowUpRight size={17} aria-hidden="true" /></span></span>
       </a>
     ))}
   </section>
-  <section class="case-band"><div class="container case-note"><div><p class="eyebrow">Uit de praktijk</p><h2>Een paar heldere cases zijn genoeg om te beginnen.</h2><p>We delen projecten zodra de aanpak en klantinformatie zijn goedgekeurd.</p></div><a class="case-placeholder" href="/cases/"><span>CASES / CF MEDIA</span><strong>Bekijk hoe we werken aan SEO, GEO en webdesign.</strong><span>Bekijk de cases <ArrowUpRight size={17} aria-hidden="true" /></span></a></div></section>
+  <section class="case-band"><div class="container case-note"><div><p class="eyebrow">Uit de praktijk</p><h2>Een paar heldere cases zijn genoeg om te beginnen.</h2><p>We delen projecten zodra de aanpak en klantinformatie zijn goedgekeurd.</p></div>  <a class="case-placeholder" href="/cases/"><span>CASES / CF MEDIA</span><strong>Bekijk hoe we werken aan SEO en GEO.</strong><span>Bekijk de cases <ArrowUpRight size={17} aria-hidden="true" /></span></a></div></section>
 </SiteLayout>
 
 <style>
@@ -39,7 +39,7 @@ const structuredData = breadcrumbSchema(crumbs);
   .hero-image { position: relative; margin: 0; overflow: hidden; background: var(--green-bright); }
   .hero-image :global(img) { display: block; width: 100%; aspect-ratio: 1.35; object-fit: cover; }
   .hero-image figcaption { display: flex; justify-content: space-between; padding: 0.8rem 1rem; font-size: 0.78rem; font-weight: 700; }
-  .service-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; padding-bottom: 5rem; }
+  .service-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; padding-bottom: 5rem; }
   .service-card { position: relative; display: flex; min-width: 0; min-height: 25rem; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 1.2rem; color: var(--ink); text-decoration: none; }
   .tone-0, .tone-1, .tone-2 { border-top: 3px solid var(--accent); background: var(--surface-soft); }
   .service-number { position: relative; z-index: 1; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; }

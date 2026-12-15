@@ -11,7 +11,6 @@ export async function getStaticPaths() {
   const categories = {
     seo: { name: 'SEO', description: 'Uitleg over organische vindbaarheid, techniek en content.' },
     geo: { name: 'GEO', description: 'Inzichten over vindbaarheid in AI-zoekervaringen.' },
-    webdesign: { name: 'Webdesign', description: 'Praktische kennis over ontwerp, toegankelijkheid en websites.' },
   };
   return Object.entries(categories).map(([category, details]) => ({ params: { category }, props: { category, details } }));
 }
