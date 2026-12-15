@@ -104,6 +104,13 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
       </div>
     </section>
 
+    <section class="founder-section" aria-labelledby="founder-heading">
+      <div class="container founder-grid">
+        <figure class="founder-portrait"><Image src={fabianPortrait} alt="Portret van Fabian Clemens, eigenaar van CF Media" width={320} height={320} format="webp" sizes="(max-width: 760px) 70vw, 22rem" loading="lazy" /><figcaption>Fabian Clemens / Eigenaar van CF Media</figcaption></figure>
+        <div class="founder-copy"><p class="eyebrow">Over de eigenaar</p><h2 id="founder-heading">{c.founderTitle}</h2><p class="founder-role">{c.founderRole}</p><p>{c.founderText}</p><a class="founder-link" href="/over-mij/">Meer over mij <ArrowUpRight size={17} aria-hidden="true" /></a></div>
+      </div>
+    </section>
+
     <section class="container services section-space" aria-labelledby="services-heading">
       <div class="section-heading"><p class="eyebrow">Waar we aan werken</p><h2 id="services-heading">{c.servicesTitle}</h2><p>{c.servicesIntro}</p></div>
       <div class="service-grid">
@@ -151,13 +158,6 @@ const seo = seoProps(c.seo, { title: 'CF Media | SEO & GEO specialist in Den Haa
           <article class="why-me-card"><h3>Senior kwaliteit, betaalbaar</h3><p>Geen bureau-overhead. Direct mijn expertise zonder tussenpersonen.</p></article>
           <article class="why-me-card"><h3>Makkelijk bereikbaar</h3><p>Je kunt mij rechtstreeks bellen of mailen. Geen lange mailketens.</p></article>
         </div>
-      </div>
-    </section>
-
-    <section class="founder-section" aria-labelledby="founder-heading">
-      <div class="container founder-grid">
-        <figure class="founder-portrait"><Image src={fabianPortrait} alt="Portret van Fabian Clemens, eigenaar van CF Media" width={320} height={320} format="webp" sizes="(max-width: 760px) 70vw, 22rem" loading="lazy" /><figcaption>Fabian Clemens / Eigenaar van CF Media</figcaption></figure>
-        <div class="founder-copy"><p class="eyebrow">Over de eigenaar</p><h2 id="founder-heading">{c.founderTitle}</h2><p class="founder-role">{c.founderRole}</p><p>{c.founderText}</p><a class="founder-link" href="/over-mij/">Meer over mij <ArrowUpRight size={17} aria-hidden="true" /></a></div>
       </div>
     </section>
 
