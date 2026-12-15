@@ -3,7 +3,7 @@ export interface TierDefault { name: string; scope: string; includes: string[] }
 export const pageDefaults = {
   home: {
     heroEyebrow: 'Fabian Clemens · 9+ jaar SEO-ervaring',
-    heroTitle: 'Gevonden worden is geen toeval. Het is vakwerk.',
+    heroTitle: 'Gevonden in Google. Gekozen door AI.',
     heroIntro: 'Ik help je om beter gevonden te worden in zoekmachines en AI-zoekervaringen. Met SEO en GEO die daadwerkelijk resulteren.',
     heroLinkLabel: 'Daag me uit',
     servicesTitle: 'Zichtbaar waar je klant zoekt. In Google én in AI.',
