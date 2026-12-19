@@ -171,7 +171,29 @@ const seoSubservices = [
 
 const geoSubservices = [
   makeSubservice('geo', 'AI-zichtbaarheid audit', 'ai-zichtbaarheid-audit', 'Een AI-zichtbaarheid audit is een laagdrempelige eerste scan van hoe je organisatie terugkomt in AI-zoekervaringen.', 'Je wilt weten of AI-systemen je organisatie herkennen, welke bronnen ze gebruiken en wat nog onduidelijk is.', 'We onderzoeken relevante vragen, bronnen en de duidelijkheid van je online informatie. Je ontvangt een nulmeting met praktische verbeterpunten.', ['een nulmeting', 'bevindingen per onderwerp', 'aanbevelingen voor vervolgstappen']),
-  makeSubservice('geo', 'ChatGPT-optimalisatie', 'chatgpt-optimalisatie', 'ChatGPT-optimalisatie maakt betrouwbare informatie over je organisatie beter vindbaar en bruikbaar.', 'Belangrijke informatie over je merk is online versnipperd, onduidelijk of lastig te controleren.', 'We verbeteren de structuur, bronvermelding en samenhang van je openbare informatie.', ['een analyse van je online informatie', 'verbeterde inhoudsrichtlijnen', 'technische en redactionele aanbevelingen']),
+  makeSubservice(
+    'geo', 'ChatGPT-optimalisatie', 'chatgpt-optimalisatie',
+    'ChatGPT-optimalisatie maakt betrouwbare informatie over je organisatie beter vindbaar en bruikbaar.',
+    'Belangrijke informatie over je merk is online versnipperd, onduidelijk of lastig te controleren.',
+    'We verbeteren de structuur, bronvermelding en samenhang van je openbare informatie.',
+    ['een analyse van je online informatie', 'verbeterde inhoudsrichtlijnen', 'technische en redactionele aanbevelingen'],
+    [
+      {
+        type: 'steps', eyebrow: 'Van nulmeting naar verbetering', title: 'Zo optimaliseren we je informatie',
+        intro: 'We kijken niet alleen naar of je merk wordt genoemd, maar vooral naar de duidelijkheid en betrouwbaarheid van de informatie die AI-systemen over je kunnen vinden.',
+        steps: [
+          { phase: 'Stap 1', title: 'Relevante vragen bepalen', description: 'We kiezen vragen waarop je organisatie inhoudelijk, commercieel of lokaal gezien moet kunnen worden gevonden.', tags: ['Doelgroep', 'Vraagtypes', 'Diensten'] },
+          { phase: 'Stap 2', title: 'Huidige antwoorden testen', description: 'We bekijken hoe ChatGPT en vergelijkbare systemen je merk, diensten en verschillen uitleggen en welke bronnen daarbij relevant zijn.', tags: ['Nulmeting', 'Bronnen', 'Antwoorden'] },
+          { phase: 'Stap 3', title: 'Informatie verbeteren', description: 'We brengen hiaten, tegenstrijdigheden en onduidelijkheden terug in heldere pagina’s, bedrijvenprofielen en onderbouwende bronnen.', tags: ['Content', 'Structuur', 'Autoriteit'] },
+          { phase: 'Stap 4', title: 'Meten en bijsturen', description: 'We herhalen relevante vragen, vergelijken antwoorden en bepalen welke verbetering de volgende grootste waarde heeft.', tags: ['Monitoring', 'Evaluatie', 'Vervolg'] },
+        ],
+      },
+      {
+        type: 'checklist', eyebrow: 'Praktische verbeterpunten', title: 'Waar we op controleren',
+        items: ['Duidelijke omschrijvingen van wie je bent en wat je aanbiedt', 'Consistente bedrijfsgegevens op je eigen site en externe platforms', 'Antwoordgerichte pagina’s voor relevante vragen en diensten', 'Onderbouwende bronnen, voorbeelden en actuele informatie', 'Logische interne links tussen diensten, auteurschap en kennisbank'],
+      },
+    ],
+  ),
   makeSubservice('geo', 'Google AI Overviews', 'google-ai-overviews', 'Optimalisatie voor Google AI Overviews versterkt de duidelijkheid en bruikbaarheid van je pagina’s.', 'Je wilt dat pagina’s vragen helder beantwoorden en hun informatie goed onderbouwen.', 'We verbinden zoekintentie, inhoudskwaliteit en technische toegankelijkheid in een gerichte analyse.', ['een pagina-analyse', 'advies voor antwoordgerichte inhoud', 'een lijst met verbeterpunten']),
 ];
 
