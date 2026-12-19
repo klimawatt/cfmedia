@@ -175,6 +175,12 @@ const geoSubservices = [
   makeSubservice('geo', 'Google AI Overviews', 'google-ai-overviews', 'Optimalisatie voor Google AI Overviews versterkt de duidelijkheid en bruikbaarheid van je pagina’s.', 'Je wilt dat pagina’s vragen helder beantwoorden en hun informatie goed onderbouwen.', 'We verbinden zoekintentie, inhoudskwaliteit en technische toegankelijkheid in een gerichte analyse.', ['een pagina-analyse', 'advies voor antwoordgerichte inhoud', 'een lijst met verbeterpunten']),
 ];
 
+const webdesignSubservices = [
+  makeSubservice('webdesign', 'Website laten maken', 'website-laten-maken', 'Een nieuwe website die helder communiceert, snel werkt en aansluit op je doelen.', 'Je organisatie is gegroeid, je huidige website past niet meer bij je aanbod of je mist een goed fundament voor digitale groei.', 'We beginnen bij je doelgroep, aanbod en gesprekken die je wilt stimuleren. Daarna zetten we informatie, structuur en vormgeving om in een heldere, gebruiksvriendelijke website.', ['een heldere websitestructuur', 'een responsief ontwerp', 'een technische oplevering']),
+  makeSubservice('webdesign', 'Website redesign', 'website-redesign-voorbereiden', 'Een gerichte herontwikkeling van je bestaande website, zonder onnodig of ondoordacht extra werk.', 'Je website ziet er verouderd uit, presteert slecht of staat inhoudelijk vol met keuzes uit het verleden.', 'We beoordelen bestaande inhoud, gebruikersbehoefte en prestaties. Vervolgens maken we keuzes voor structuur, inhoud en ontwerp voordat we de nieuwe site bouwen.', ['een redactiekader voor de herontwikkeling', 'een nieuwe sitemap', 'een gerichte migratie en oplevering']),
+  makeSubservice('webdesign', 'Toegankelijke website', 'toegankelijke-website', 'Een website die voor meer mensen goed te gebruiken is, met heldere navigatie en toegankelijke interacties.', 'Je wilt voldoen aan toegankelijkheidsverwachtingen, maar weet niet welke problemen in je website spelen.', 'We onderzoeken navigatie, leesbaarheid, toetsenbordbediening en componenten en vertalen bevindingen naar praktische verbeteringen.', ['een toegankelijkheidscheck', 'geprioriteerde verbeterpunten', 'een concrete implementatielijst']),
+];
+
 export const services: ServiceHub[] = [
   {
     slug: 'seo', name: 'SEO', title: 'SEO: organische vindbaarheid verbeteren | CF Media',
@@ -223,6 +229,28 @@ export const services: ServiceHub[] = [
       },
     ],
     subservices: geoSubservices, category: 'geo', faq: hubFaq('GEO'),
+  },
+  {
+    slug: 'webdesign', name: 'Webdesign', title: 'Website laten maken: helder, snel en toegankelijk | CF Media',
+    description: 'Laat een nieuwe website maken die duidelijk communiceert, goed werkt op elk apparaat en ruimte laat voor groei.',
+    summary: 'Websites bouwen voor organisaties die helder willen communiceren, bezoekers goed willen begeleiden en een sterke basis nodig hebben voor SEO en conversie.',
+    problem: 'Je huidige website beantwoordt niet goed genoeg wie je bent, wat je doet en waarom een bezoeker bij jou moet zijn.',
+    approach: 'We bepalen samen wie je wilt bereiken en welke actie je website moet ondersteunen. Daarna combineren we strategie, informatiearchitectuur, ontwerp en techniek tot één bruikbare website.',
+    deliverables: ['een strategie voor inhoud en gebruikers', 'een responsief, toegankelijk ontwerp', 'een website die klaar is voor de volgende fase'],
+    hub: 'webdesign', audience: 'Webdesign past bij organisaties die een nieuwe website nodig hebben of hun bestaande site gericht willen vernieuwen.',
+    contentBlocks: [
+      {
+        type: 'steps', eyebrow: 'Van doel naar live website', title: 'Zo maken we je website',
+        intro: 'We beginnen met de keuzes die bepalen of de website werkt, niet met een willekeurig ontwerp. Elke fase levert een concreet beslispunt op.',
+        steps: [
+          { phase: 'Fase 1', title: 'Doel, doelgroep en inhoud', description: 'We brengen je aanbod, doelgroep, concurrentie en gewenste acties in kaart. Daardoor ontstaat een duidelijke basis voor de website.', tags: ['Doelen', 'Doelgroep', 'Bericht'] },
+          { phase: 'Fase 2', title: 'Structuur en wireframes', description: 'We ordenen pagina’s en content tot een logische gebruikersreis. Alle belangrijke vragen krijgen een duidelijke plek.', tags: ['Sitemap', 'Structuur', 'Wireframes'] },
+          { phase: 'Fase 3', title: 'Ontwerp en bouw', description: 'We maken het ontwerp visueel en bouwend responsief. We houden toegankelijkheid, leesbaarheid en beheerbaarheid in het proces.', tags: ['Ontwerp', 'Frontend', 'Toegankelijkheid'] },
+          { phase: 'Fase 4', title: 'Controle, livegang en groei', description: 'We testen de website op relevante apparaten en browsers, controleren de technische basis en plannen een zorgvuldige livegang.', tags: ['Testen', 'SEO-basis', 'Livegang'] },
+        ],
+      },
+    ],
+    subservices: webdesignSubservices, category: 'webdesign', faq: hubFaq('Webdesign'),
   },
 ];
 

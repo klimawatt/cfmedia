@@ -14,6 +14,7 @@ import seoDashboard from '../assets/seo-dashboard.jpg';
 const services = [
   { number: '01', name: 'SEO', description: 'Zorg dat je gevonden wordt op de vragen die ertoe doen.', href: '/diensten/seo/', tone: 'blue' },
   { number: '02', name: 'GEO', description: 'Maak je informatie herkenbaar voor AI-zoekmachines.', href: '/diensten/geo/', tone: 'lime' },
+  { number: '03', name: 'Webdesign', description: 'Laat een heldere, snelle en toegankelijke website maken.', href: '/diensten/webdesign/', tone: 'coral' },
 ];
 
 // Get SEO subservices
@@ -37,7 +38,7 @@ const organization = {
   name: 'CF Media',
   url: 'https://www.cfmedia.nl/',
   logo: 'https://www.cfmedia.nl/images/cfmedia-logo.svg',
-  description: 'Freelance SEO specialist in Den Haag. Ik help organisaties beter vindbaar te worden in zoekmachines en AI-zoekervaringen met SEO en GEO.',
+  description: 'Freelance SEO en webdesign specialist in Den Haag. Ik help organisaties met vindbare, heldere en gebruiksvriendelijke websites via SEO, GEO en webdesign.',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Ieplaan 54',
@@ -52,7 +53,7 @@ const organization = {
   taxID: '81830033',
   sameAs: [],
 };
-const seo = seoProps(c.seo, { title: 'CF Media | Freelance SEO specialist in Den Haag', description: 'Freelance seo specialist Fabian Clemens helpt je met SEO en GEO. Zorg dat je gevonden wordt in zoekmachines en AI-zoekervaringen.', canonical: 'https://www.cfmedia.nl/' });
+const seo = seoProps(c.seo, { title: 'CF Media | SEO, GEO & webdesign in Den Haag', description: 'Fabian Clemens helpt je met SEO, GEO en een heldere, gebruiksvriendelijke website. Strategisch, praktisch en transparant.', canonical: 'https://www.cfmedia.nl/' });
 ---
 
 <SiteLayout
@@ -177,7 +178,7 @@ const seo = seoProps(c.seo, { title: 'CF Media | Freelance SEO specialist in Den
           <article class="why-me-card"><h3>Resultaat-georiënteerd</h3><p>Ik denk mee als jij: met jouw omzet, marge en doelen als uitgangspunt.</p></article>
           <article class="why-me-card"><h3>Transparant over getallen</h3><p>Open over cijfers en keuzes. Geen vage rapportages, wel duidelijke data.</p></article>
           <article class="why-me-card"><h3>Proactief</h3><p>Je hoort het van mij voordat je erom vraagt: kansen en risico's.</p></article>
-          <article class="why-me-card"><h3>Vakkennis in SEO & GEO</h3><p>Gespecialiseerd in zoekmachinemarketing met aandacht voor organische én AI-vindbaarheid.</p></article>
+          <article class="why-me-card"><h3>SEO, GEO & webdesign</h3><p>Specialistisch werk met aandacht voor vindbaarheid, heldere communicatie en gebruiksvriendelijkheid.</p></article>
           <article class="why-me-card"><h3>Senior kwaliteit, betaalbaar</h3><p>Geen bureau-overhead. Direct mijn expertise zonder tussenpersonen.</p></article>
           <article class="why-me-card"><h3>Makkelijk bereikbaar</h3><p>Je kunt mij rechtstreeks bellen of mailen. Geen lange mailketens.</p></article>
         </div>
@@ -186,7 +187,7 @@ const seo = seoProps(c.seo, { title: 'CF Media | Freelance SEO specialist in Den
 
     <section class="knowledge-section">
       <div class="container knowledge-inner"><div><p class="eyebrow">Kennis om verder te komen</p><h2>Vragen verdienen duidelijke antwoorden.</h2></div><a class="knowledge-link" href="/kennisbank/">Naar de kennisbank <ArrowUpRight size={20} aria-hidden="true" /></a></div>
-      <div class="container knowledge-tags" aria-label="Kennisbankcategorieën"><a href="/kennisbank/seo/">SEO <span>01</span></a><a href="/kennisbank/geo/">GEO <span>02</span></a></div>
+      <div class="container knowledge-tags" aria-label="Kennisbankcategorieën"><a href="/kennisbank/seo/">SEO <span>01</span></a><a href="/kennisbank/geo/">GEO <span>02</span></a><a href="/kennisbank/webdesign/">Webdesign <span>03</span></a></div>
       {featuredArticle && featuredArticleHref && <a class="container featured-article" href={featuredArticleHref}>
         {featuredArticle.data.cover && <Image src={featuredArticle.data.cover} alt={featuredArticle.data.coverAlt ?? ''} width={featuredArticle.data.cover.width} height={featuredArticle.data.cover.height} format="webp" sizes="(max-width: 760px) 100vw, 42vw" loading="lazy" />}
         <span class="featured-copy"><span class="featured-label">{featuredArticle.data.draft ? 'Concept / niet gepubliceerd' : `Artikel / ${featuredArticle.data.category}`}</span><strong>{featuredArticle.data.title}</strong><span>{featuredArticle.data.description}</span><span class="featured-link">{featuredArticle.data.draft ? 'Bekijk categorie' : 'Lees artikel'} <ArrowUpRight size={16} aria-hidden="true" /></span></span>
@@ -198,7 +199,7 @@ const seo = seoProps(c.seo, { title: 'CF Media | Freelance SEO specialist in Den
     <section class="meeting-cta" aria-labelledby="meeting-cta-title">
       <div class="container meeting-cta-grid">
         <div class="meeting-cta-copy"><p class="eyebrow">Kennismaken met CF Media</p><h2 id="meeting-cta-title">{c.ctaTitle}</h2><p>{c.ctaText}</p><a class="cta-button" href="#meeting-form">Plan je gesprek <ArrowUpRight size={18} aria-hidden="true" /></a></div>
-        <div class="meeting-points"><article><span>01 / JE VRAAG</span><h3>Wat wil je bereiken?</h3><p>We beginnen bij je website, je doelen en de vragen die je hebt.</p></article><article><span>02 / VERVOLG</span><h3>Een heldere volgende stap.</h3><p>We bekijken samen welke expertise past: SEO of GEO.</p></article></div>
+        <div class="meeting-points"><article><span>01 / JE VRAAG</span><h3>Wat wil je bereiken?</h3><p>We beginnen bij je website, je doelen en de vragen die je hebt.</p></article><article><span>02 / VERVOLG</span><h3>Een heldere volgende stap.</h3><p>We bekijken samen welke expertise past: webdesign, SEO of GEO.</p></article></div>
       </div>
     </section>
   </div>
@@ -320,7 +321,7 @@ const seo = seoProps(c.seo, { title: 'CF Media | Freelance SEO specialist in Den
   .knowledge-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
   .knowledge-inner h2 { max-width: 13ch; }
   .knowledge-link { flex: 0 0 auto; color: var(--light-ink); }
-  .knowledge-tags { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2.5rem; }
+  .knowledge-tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
   .knowledge-tags a { display: flex; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid currentColor; color: inherit; font-weight: 700; text-decoration: none; }
   .knowledge-tags span { font-size: 0.75rem; font-weight: 400; }
   .featured-article { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); margin-top: 2rem; background: var(--surface); color: var(--ink); text-decoration: none; }

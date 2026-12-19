@@ -14,22 +14,61 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Diensten', href: '/diens
 const structuredData = breadcrumbSchema(crumbs);
 ---
 
-<SiteLayout title="Diensten | CF Media" description="Bekijk de diensten van CF Media: SEO en GEO. Zorg dat je gevonden wordt in zoekmachines en AI-zoekervaringen." canonical="https://www.cfmedia.nl/diensten/" structuredData={structuredData}>
+<SiteLayout title="Diensten | CF Media" description="Bekijk de diensten van CF Media: SEO, GEO en webdesign. Zorg dat je website duidelijk, vindbaar en bruikbaar is." canonical="https://www.cfmedia.nl/diensten/" structuredData={structuredData}>
   <Breadcrumbs items={crumbs} />
   <header class="container page-hero">
-    <div><p class="eyebrow">SEO & GEO specialist</p><h1>Zorg dat je gevonden wordt in zoekmachines en AI-zoekervaringen.</h1><p>Van beter ranking in Google tot herkenning in ChatGPT en Perplexity. Kies waar je nu aan wilt werken.</p></div>
-    <figure class="hero-image"><Image src={seoDashboard} alt="Laptop met een dashboard met website- en bezoekersgegevens" width={1440} height={960} format="webp" sizes="(max-width: 700px) 100vw, 48vw" loading="lazy" /><figcaption>Inzicht voor een volgende stap <span aria-hidden="true">↗</span></figcaption></figure>
+    <div>
+      <p class="eyebrow">SEO, GEO & webdesign</p>
+      <h1>Meer duidelijkheid. Meer vindbaarheid. Meer resultaat.</h1>
+      <p class="hero-lead">Een website wordt pas sterk als strategie, techniek, inhoud en gebruikerservaring elkaar versterken. Kies het gebied waar je nu verder wilt.</p>
+      <a class="button-primary" href="#dienst-overzicht">Bekijk alle diensten <ArrowUpRight size={18} aria-hidden="true" /></a>
+    </div>
+    <figure class="hero-image"><Image src={seoDashboard} alt="Laptop met een dashboard met website- en bezoekersgegevens" width={1440} height={960} format="webp" sizes="(max-width: 700px) 100vw, 48vw" loading="lazy" /><figcaption>Strategie / uitvoering / meten <span aria-hidden="true">↗</span></figcaption></figure>
   </header>
-  <section class="container service-list" aria-label="Diensten">
+
+  <nav class="container quick-links" aria-label="Snel naar een dienst">
     {services.map((service, index) => (
-      <a class={`service-card tone-${index}`} href={`/diensten/${service.slug}/`}>
-        <span class="service-number">0{index + 1} / CF MEDIA</span>
-        <span class="service-orbit" aria-hidden="true">{index === 0 ? 'SEO' : 'GEO'}</span>
-        <span class="service-card-content"><h2>{service.name}</h2><span class="service-summary">{service.summary}</span><span class="text-link">Bekijk de dienst <ArrowUpRight size={17} aria-hidden="true" /></span></span>
-      </a>
+      <a href={`#${service.slug}`}><span>0{index + 1}</span>{service.name}<ArrowUpRight size={17} aria-hidden="true" /></a>
+    ))}
+  </nav>
+
+  <section id="dienst-overzicht" class="container service-list" aria-label="Alle diensten">
+    {services.map((service, index) => (
+      <article id={service.slug} class="service-row">
+        <div class="service-heading">
+          <span class="service-number">0{index + 1} / DIENST</span>
+          <h2>{service.name}</h2>
+          <p>{service.summary}</p>
+          <a class="text-link" href={`/diensten/${service.slug}/`}>Bekijk {service.name} <ArrowUpRight size={17} aria-hidden="true" /></a>
+        </div>
+
+        <div class="service-detail">
+          <div class="detail-block">
+            <p class="eyebrow">Wanneer het past</p>
+            <p>{service.problem}</p>
+          </div>
+          <div class="detail-block">
+            <p class="eyebrow">Wat we doen</p>
+            <p>{service.approach}</p>
+          </div>
+          <div class="deliverable-block">
+            <p class="eyebrow">Wat je krijgt</p>
+            <ul>{service.deliverables.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        </div>
+
+        <div class="subservice-list" aria-label={`Onderwerpen binnen ${service.name}`}>
+          {service.subservices.map((subservice) => <a href={`/diensten/${subservice.slug}/`}>{subservice.name}<ArrowUpRight size={15} aria-hidden="true" /></a>)}
+        </div>
+      </article>
     ))}
   </section>
-  <section class="case-band"><div class="container case-note"><div><p class="eyebrow">Uit de praktijk</p><h2>Een paar heldere cases zijn genoeg om te beginnen.</h2><p>We delen projecten zodra de aanpak en klantinformatie zijn goedgekeurd.</p></div>  <a class="case-placeholder" href="/cases/"><span>CASES / CF MEDIA</span><strong>Bekijk hoe we werken aan SEO en GEO.</strong><span>Bekijk de cases <ArrowUpRight size={17} aria-hidden="true" /></span></a></div></section>
+  <section class="case-band">
+    <div class="container case-note">
+      <div><p class="eyebrow">Niet zeker wat past?</p><h2>Begin met één heldere eerste stap.</h2><p>We brengen je vraag, website en doelen kort in kaart. Daarna weet je welke discipline en welk traject echt logisch zijn.</p></div>
+      <a class="case-placeholder" href="/contact/"><span>KENNISMAKINGSGESPREK</span><strong>Bespreek je situatie zonder directe verkooppraat.</strong><span>Plan een gesprek <ArrowUpRight size={17} aria-hidden="true" /></span></a>
+    </div>
+  </section>
 </SiteLayout>
 
 <style>
@@ -39,15 +78,28 @@ const structuredData = breadcrumbSchema(crumbs);
   .hero-image { position: relative; margin: 0; overflow: hidden; background: var(--green-bright); }
   .hero-image :global(img) { display: block; width: 100%; aspect-ratio: 1.35; object-fit: cover; }
   .hero-image figcaption { display: flex; justify-content: space-between; padding: 0.8rem 1rem; font-size: 0.78rem; font-weight: 700; }
-  .service-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; padding-bottom: 5rem; }
-  .service-card { position: relative; display: flex; min-width: 0; min-height: 25rem; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 1.2rem; color: var(--ink); text-decoration: none; }
-  .tone-0, .tone-1, .tone-2 { border-top: 3px solid var(--accent); background: var(--surface-soft); }
-  .service-number { position: relative; z-index: 1; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; }
-  .service-orbit { position: absolute; top: 3.2rem; right: -0.5rem; color: color-mix(in srgb, var(--ink) 8%, transparent); font-size: 8rem; font-weight: 800; line-height: 1; transform: rotate(90deg); transform-origin: top right; }
-  .service-card-content { position: relative; z-index: 1; }
-  .service-card h2 { margin: 0 0 0.6rem; font-size: 2rem; }
-  .service-summary { display: block; max-width: 28ch; min-height: 4rem; line-height: 1.55; }
-  .text-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; font-weight: 700; text-underline-offset: 0.15em; }
+  .hero-lead { max-width: 42rem; margin: 1rem 0 1.5rem; color: var(--muted); font-size: 1.15rem; line-height: 1.65; }
+  .quick-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-bottom: 2.5rem; background: var(--line); border: 1px solid var(--line); }
+  .quick-links a { display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: center; min-height: 4.5rem; padding: 0.8rem 1rem; background: var(--paper); color: var(--ink); font-weight: 700; text-decoration: none; }
+  .quick-links a:hover { background: var(--surface-soft); }
+  .quick-links span { color: var(--green); font-size: 0.75rem; }
+  .service-list { display: grid; gap: 1.25rem; padding-bottom: 5rem; }
+  .service-row { scroll-margin-top: 2rem; display: grid; grid-template-columns: minmax(16rem, 0.75fr) minmax(0, 1.25fr); gap: 2.5rem; padding: 2.5rem 0; border-top: 1px solid var(--line); }
+  .service-heading { min-width: 0; }
+  .service-number { display: block; margin-bottom: 0.8rem; color: var(--green); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; }
+  .service-heading h2 { margin: 0 0 0.8rem; font-size: 2.7rem; }
+  .service-heading > p { max-width: 30rem; margin: 0; color: var(--muted); line-height: 1.65; }
+  .text-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.2rem; color: var(--green); font-weight: 700; text-underline-offset: 0.15em; }
+  .service-detail { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .detail-block { padding-top: 0.5rem; }
+  .detail-block .eyebrow, .deliverable-block .eyebrow { margin: 0 0 0.6rem; }
+  .detail-block > p:last-child { margin: 0; color: var(--muted); line-height: 1.6; }
+  .deliverable-block { grid-column: 1 / -1; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .deliverable-block ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+  .deliverable-block li { border-left: 2px solid var(--green); padding-left: 0.65rem; color: var(--ink); line-height: 1.45; }
+  .subservice-list { grid-column: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .subservice-list a { display: flex; min-height: 3.5rem; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.65rem 0.8rem; border: 1px solid var(--line); background: var(--surface-soft); font-size: 0.82rem; font-weight: 700; text-decoration: none; }
+  .subservice-list a:hover { border-color: var(--green); }
   .case-band { padding-block: 4.5rem; background: var(--green-bright); }
   .case-note { display: grid; grid-template-columns: 0.85fr 1.15fr; align-items: center; gap: 3rem; }
   .case-note h2 { max-width: 14ch; margin: 0.6rem 0; font-size: 2.4rem; line-height: 1.1; }
@@ -55,5 +107,14 @@ const structuredData = breadcrumbSchema(crumbs);
   .case-placeholder { display: flex; min-height: 15rem; flex-direction: column; justify-content: space-between; padding: 1.3rem; background: var(--night); color: var(--night-ink); text-decoration: none; }
   .case-placeholder > span { display: flex; align-items: center; gap: 0.45rem; font-size: 0.78rem; font-weight: 700; }
   .case-placeholder strong { max-width: 20ch; font-size: 1.7rem; }
-  @media (max-width: 760px) { .page-hero { grid-template-columns: 1fr; gap: 1.5rem; } .service-list { grid-template-columns: 1fr; } .service-card { min-height: 18rem; } .service-orbit { top: 2.4rem; font-size: 6rem; } .case-note { grid-template-columns: 1fr; gap: 1.5rem; } }
+  @media (max-width: 760px) {
+    .page-hero { grid-template-columns: 1fr; gap: 1.5rem; }
+    .quick-links { grid-template-columns: 1fr; }
+    .service-row { grid-template-columns: 1fr; gap: 1.5rem; }
+    .service-heading h2 { font-size: 2.2rem; }
+    .subservice-list { grid-column: 1; grid-template-columns: 1fr; }
+    .deliverable-block ul { grid-template-columns: 1fr; }
+    .case-note { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+  @media (max-width: 480px) { .service-detail { grid-template-columns: 1fr; } .deliverable-block { grid-column: 1; } }
 </style>
