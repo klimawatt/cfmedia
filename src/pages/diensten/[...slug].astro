@@ -84,15 +84,27 @@ const seo = seoProps(service.seo, { title: service.title, description: service.d
         <div><h2>Voor wie?</h2><p>{service.audience}</p></div>
       </section>
     ) : (
-      <section id="aanpak" class="container detail-grid">
-        <div><p class="eyebrow">Het probleem</p><h2>Waar je tegenaan loopt</h2><p>{service.problem}</p></div>
-        <div><p class="eyebrow">De aanpak</p><h2>Wat we doen</h2><p>{service.approach}</p></div>
+      <section id="aanpak" class="detail-story">
+        <div class="container detail-story-inner">
+          <div class="detail-problem">
+            <p class="eyebrow">Het probleem</p>
+            <h2>Waar je tegenaan loopt</h2>
+            <p class="story-lead">{service.problem}</p>
+          </div>
+          <div class="detail-approach">
+            <p class="eyebrow">De aanpak</p>
+            <h2>Wat we doen</h2>
+            <p>{service.approach}</p>
+          </div>
+        </div>
       </section>
     )
   ) : item.section === 'deliverables' ? (
-    <section id="resultaat" class="container deliverables">
-      <div><p class="eyebrow">Wat je krijgt</p><h2>{isServiceHub ? 'Werk dat je verder helpt' : 'Concreet en inzichtelijk'}</h2></div>
-      <ul>{service.deliverables.map((entry) => <li>{entry}</li>)}</ul>
+    <section id="resultaat" class="deliverables">
+      <div class="container deliverables-inner">
+        <div><p class="eyebrow">Wat je krijgt</p><h2>{isServiceHub ? 'Werk dat je verder helpt' : 'Concreet en inzichtelijk'}</h2></div>
+        <ol>{service.deliverables.map((entry, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><strong>{entry}</strong></li>)}</ol>
+      </div>
     </section>
   ) : item.section === 'subservices' && isServiceHub ? (
     <section id="dienstaanbod" class="container subservices">
@@ -152,10 +164,20 @@ const seo = seoProps(service.seo, { title: service.title, description: service.d
   h2 { margin: 0.4rem 0 0.8rem; font-size: var(--type-h2-medium); line-height: 1.15; }
   .intro-grid, .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; padding-block: 3rem; border-top: 1px solid var(--line); }
   .intro-grid p:last-child, .detail-grid p:last-child { max-width: 36rem; color: var(--muted); line-height: 1.7; }
-  .deliverables { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding-block: 3rem; border-top: 1px solid var(--line); }
-  .deliverables ul { margin: 0; padding: 0; list-style: none; }
-  .deliverables li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
-  .deliverables li::before { content: '↗'; margin-right: 0.75rem; color: var(--green); }
+  .detail-story { background: var(--surface-soft); }
+  .detail-story-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; min-height: 23rem; padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .detail-problem h2 { max-width: 12ch; margin: 0.6rem 0 1.2rem; font-size: var(--type-h2); }
+  .detail-problem .story-lead { max-width: 32rem; margin: 0; color: var(--ink); font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.55; }
+  .detail-approach { padding-left: clamp(1.5rem, 4vw, 3rem); border-left: 1px solid var(--line); }
+  .detail-approach h2 { margin: 0.45rem 0 0.75rem; font-size: 1.65rem; }
+  .detail-approach > p:last-child { max-width: 34rem; margin: 0; color: var(--muted); line-height: 1.7; }
+  .deliverables { border-top: 1px solid var(--line); }
+  .deliverables-inner { display: grid; grid-template-columns: minmax(13rem, 0.7fr) minmax(0, 1.3fr); align-items: start; gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(3rem, 6vw, 5rem); }
+  .deliverables-inner h2 { max-width: 11ch; margin: 0.5rem 0 0; }
+  .deliverables ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+  .deliverables li { display: flex; min-height: 9rem; flex-direction: column; justify-content: space-between; padding: 1rem; border-top: 2px solid var(--green); background: var(--surface-soft); }
+  .deliverables li span { color: var(--green); font-size: 0.72rem; font-weight: 700; }
+  .deliverables li strong { max-width: 16ch; font-size: 1rem; line-height: 1.45; }
   .subservices, .faq-section { padding-block: 4rem; border-top: 1px solid var(--line); }
   .subservice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
   .subservice-grid article { padding-top: 1rem; border-top: 1px solid var(--line); }
@@ -168,5 +190,5 @@ const seo = seoProps(service.seo, { title: service.title, description: service.d
   .faq-section h2 { margin-bottom: 2rem; }
   .service-cta { margin-block: 2rem 5rem; padding: clamp(1.5rem, 5vw, 4rem); background: var(--green-bright); }
   .service-cta h2 { max-width: 16ch; margin: 0 0 1.5rem; font-size: var(--type-h2); }
-  @media (max-width: 700px) { .hub-hero, .page-hero:not(.hub-hero) { grid-template-columns: 1fr; gap: 1.5rem; } .detail-brief { min-height: 15rem; } .detail-jump { grid-template-columns: 1fr; } .detail-jump a { border-right: 0; border-bottom: 1px solid var(--line); } .detail-jump a:last-child { border-bottom: 0; } .service-visual { min-height: 0; } .entry-service { grid-template-columns: 1fr; gap: 0.6rem; } .entry-service .text-link { justify-self: start; } .intro-grid, .detail-grid, .deliverables { grid-template-columns: 1fr; gap: 1.2rem; } .subservice-grid { grid-template-columns: 1fr; } .knowledge-link { align-items: flex-start; flex-direction: column; } }
+  @media (max-width: 700px) { .hub-hero, .page-hero:not(.hub-hero) { grid-template-columns: 1fr; gap: 1.5rem; } .detail-story-inner, .deliverables-inner { grid-template-columns: 1fr; gap: 2rem; } .detail-story-inner { min-height: 0; } .detail-approach { padding-left: 0; padding-top: 1.5rem; border-left: 0; border-top: 1px solid var(--line); } .deliverables ol { grid-template-columns: 1fr; } .deliverables li { min-height: 7rem; } .detail-brief { min-height: 15rem; } .detail-jump { grid-template-columns: 1fr; } .detail-jump a { border-right: 0; border-bottom: 1px solid var(--line); } .detail-jump a:last-child { border-bottom: 0; } .service-visual { min-height: 0; } .entry-service { grid-template-columns: 1fr; gap: 0.6rem; } .entry-service .text-link { justify-self: start; } .intro-grid, .detail-grid, .deliverables { grid-template-columns: 1fr; gap: 1.2rem; } .subservice-grid { grid-template-columns: 1fr; } .knowledge-link { align-items: flex-start; flex-direction: column; } }
 </style>
